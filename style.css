@@ -1,0 +1,101 @@
+:root {
+  --bg: #070611;
+  --panel: #0f1020;
+  --line: #3a3d69;
+  --text: #e9ebff;
+  --muted: #b8bee8;
+  --accent: #74f8ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+  background:
+    radial-gradient(1000px 700px at 8% -8%, #263f8f 0%, transparent 42%),
+    radial-gradient(850px 600px at 100% 100%, #6f2f7a 0%, transparent 45%),
+    linear-gradient(145deg, #080815, #110f1d 55%, #090812);
+}
+
+.layout {
+  width: min(1280px, 95vw);
+  margin: 1.2rem auto;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 1rem;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem;
+  background: color-mix(in oklab, var(--panel) 84%, black);
+  align-self: start;
+  position: sticky;
+  top: 0.9rem;
+}
+
+.panel h1 {
+  margin: 0;
+  letter-spacing: 0.04em;
+}
+
+.panel p {
+  color: var(--muted);
+}
+
+label {
+  margin: 0.8rem 0;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+}
+
+input,
+select,
+button {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #14152b;
+  color: var(--text);
+  padding: 0.55rem 0.6rem;
+}
+
+button {
+  width: 100%;
+  margin-top: 0.45rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 130ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+.hint {
+  font-size: 0.85rem;
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: #06070f;
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    position: static;
+  }
+}

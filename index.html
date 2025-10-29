@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumora | Lightfield Studio</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="panel">
+        <h1>Lumora</h1>
+        <p>Procedural lightfield with particle swarms and interactive emitters.</p>
+
+        <label>
+          Particle Count
+          <input id="count" type="range" min="120" max="1400" value="560" />
+          <span id="countLabel">560</span>
+        </label>
+
+        <label>
+          Glow Strength
+          <input id="glow" type="range" min="0" max="100" value="58" />
+          <span id="glowLabel">58</span>
+        </label>
+
+        <label>
+          Field Mode
+          <select id="mode">
+            <option value="vortex">Vortex Drift</option>
+            <option value="wave">Wave Matrix</option>
+            <option value="pulse">Pulse Lattice</option>
+          </select>
+        </label>
+
+        <button id="reseed">Reseed Scene</button>
+        <button id="burst">Photon Burst</button>
+
+        <p class="hint">Move your mouse over the canvas to bend local trajectories.</p>
+      </section>
+
+      <canvas id="scene" width="980" height="700" aria-label="Lightfield canvas"></canvas>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
